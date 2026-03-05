@@ -1,0 +1,120 @@
+:root{
+  --bg: #0e0e10;
+  --card: #16161a;
+  --text: #f4f4f6;
+  --muted: #a7a7b3;
+  --border: #2a2a33;
+  --btn: #f4f4f6;
+  --btnText: #0e0e10;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Playfair Display", serif;
+}
+
+.wrap{
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px 16px;
+}
+
+.card{
+  width: min(900px, 100%);
+  padding: 34px 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.sentence{
+  margin:0;
+  font-size: clamp(22px, 4.6vw, 44px);
+  line-height: 1.45;
+  letter-spacing: .2px;
+}
+
+.meta{
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.btn{
+  margin-top: 26px;
+  display:inline-block;
+  padding: 14px 22px;
+  background: var(--btn);
+  color: var(--btnText);
+  text-decoration:none;
+  border: 2px solid var(--btn);
+  transition: transform .22s ease, letter-spacing .22s ease, background .22s ease, color .22s ease;
+  transform: translateY(0);
+}
+
+.btn:focus{
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.page-1 .btn{ font-family:"Rubik", system-ui; font-weight:600; letter-spacing:.10em; }
+.page-2 .btn{ font-family:"Pacifico", cursive; font-size: 26px; }
+.page-3 .btn{ font-family:"Bebas Neue", sans-serif; font-size: 28px; letter-spacing:.18em; }
+.page-4 .btn{ font-family:"Orbitron", system-ui; font-weight:700; letter-spacing:.10em; }
+.page-5 .btn{ font-family:"Rubik", system-ui; font-weight:700; letter-spacing:.16em; }
+
+.page-1 .btn:hover{
+  transform: translateX(10px);
+  letter-spacing: .16em;
+}
+
+.page-2 .btn:hover{
+  transform: translateY(-6px);
+  animation: bounce .8s ease-in-out infinite;
+}
+@keyframes bounce{
+  0%,100%{ transform: translateY(-6px); }
+  50%{ transform: translateY(-12px); }
+}
+
+.page-3 .btn:hover{
+  animation: shake .35s linear infinite;
+}
+@keyframes shake{
+  0%{ transform: translate(0,0); }
+  25%{ transform: translate(-2px, 1px); }
+  50%{ transform: translate(2px, -1px); }
+  75%{ transform: translate(-1px, -2px); }
+  100%{ transform: translate(0,0); }
+}
+
+.page-4 .btn:hover{
+  letter-spacing: .18em;
+  animation: slide .7s ease-in-out infinite;
+}
+@keyframes slide{
+  0%,100%{ transform: translateX(0); }
+  50%{ transform: translateX(16px); }
+}
+
+.page-5 .btn:hover{
+  transform: translateY(-6px);
+  animation: float 1.2s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{ transform: translateY(-6px); }
+  50%{ transform: translateY(-12px); }
+}
+
+@media (min-width: 760px){
+  .card{ padding: 52px 48px; }
+  .btn{ padding: 16px 26px; }
+}
